@@ -128,11 +128,13 @@ export default function Landing() {
             onMouseEnter={() => setLogoHovered(true)}
             onMouseLeave={() => setLogoHovered(false)}
             style={{ transform: 'translateZ(50px)' }}
-            className="relative flex flex-col items-center mb-12"
+            className="relative flex flex-col items-center mb-8"
           >
             <div className="scale-125 drop-shadow-2xl">
               <Logo size={60} variant="icon" />
             </div>
+            <h1 className="mt-5 text-2xl font-semibold text-slate-100">NexTASK</h1>
+            <p className="mt-1 text-center text-sm text-slate-400">Real-time task management for teams</p>
           </motion.div>
 
           {/* Feature List */}
