@@ -43,6 +43,8 @@ graph TD
 ## 7. Demo
 [Live Demo URL](https://nextask-frontend-kappa.vercel.app)
 
+Search indexing is limited to the public landing page. The Vercel frontend serves a static [`robots.txt`](https://nextask-frontend-kappa.vercel.app/robots.txt) and [`sitemap.xml`](https://nextask-frontend-kappa.vercel.app/sitemap.xml) after deploying the corresponding files. Other application routes return an `X-Robots-Tag: noindex` header while remaining protected by existing authentication where applicable. Verify these live endpoints and submit the sitemap in Google Search Console after deployment.
+
 ## 8. Screenshots
 *(Add screenshots of the Dashboard, Analytics View, Task Management, and AI Assistant here)*
 
