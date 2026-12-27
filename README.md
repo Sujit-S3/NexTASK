@@ -62,6 +62,25 @@ cd ../frontend
 npm install
 ```
 
+Copy `backend/.env.example` to `backend/.env` and fill in your own values (see Environment variables below), then run both parts in separate terminals:
+
+```bash
+# Terminal 1 — API on http://localhost:5000
+cd backend
+npm run dev
+
+# Terminal 2 — web app on http://localhost:5173
+cd frontend
+npm run dev
+```
+
+To verify a change before pushing:
+
+```bash
+cd backend && npm test        # Jest + Supertest, in-memory MongoDB
+cd ../frontend && npm run build
+```
+
 ## 10. Environment variables
 **Backend (`backend/.env`)**
 ```env
