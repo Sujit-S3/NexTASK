@@ -122,3 +122,14 @@ The following screenshots were captured from a local build of the actual project
 | Landing | Sign in | Register |
 |---|---|---|
 | ![NexTASK landing](docs/media/landing.jpg) | ![NexTASK sign-in](docs/media/sign-in.jpg) | ![NexTASK registration](docs/media/register.jpg) |
+
+
+## Verified complete local task workflow
+
+The screenshots below are captured from the actual React frontend and Express/MongoDB backend with a newly created, loopback-only synthetic database. This walkthrough demonstrates member registration, separate administrator login, user management, creating and assigning a task (including an empty optional due date), editing priority, list and Kanban board views, member status changes, a persisted comment and task completion, dashboard refresh and logout. Reloading the task detail confirmed the Completed status and comment remained saved.
+
+| Admin creates & assigns | Board view | Member completes task |
+| --- | --- | --- |
+| ![Create an assigned task using fictional details](docs/media/full-create-task.jpg) | ![Kanban board displaying an actual saved task](docs/media/full-task-board.jpg) | ![Completed task with a persisted sample member comment](docs/media/full-task-completed.jpg) |
+
+The local walkthrough exposed and verified the optional due-date repair in [PR #16](https://github.com/Sujit-S3/NexTASK/pull/16). No hosted backend writes, real account credentials, or AI-provider calls were used; the public backend still requires MongoDB connectivity repair before hosted authentication or task management can be verified.
