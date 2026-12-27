@@ -113,3 +113,12 @@ npm test
 ## 12. Deployment
 - **Backend:** Designed to be deployed on Render or a similar Node.js hosting platform. Ensure environment variables and the `CLIENT_URL` CORS origin are set correctly.
 - **Frontend:** Deployed to Vercel. Ensure `VITE_API_URL` and `VITE_SOCKET_URL` are configured to point to the production backend.
+
+
+## Actual frontend walkthrough
+
+The following screenshots were captured from a local build of the actual project frontend (`803a6c4`), without real credentials or production data. The sign-in, registration, and unauthenticated dashboard redirect were verified in an isolated browser. The walkthrough does not demonstrate live task updates or AI calls; the hosted backend currently cannot connect to its database.
+
+| Landing | Sign in | Register |
+|---|---|---|
+| ![NexTASK landing](docs/media/landing.jpg) | ![NexTASK sign-in](docs/media/sign-in.jpg) | ![NexTASK registration](docs/media/register.jpg) |
