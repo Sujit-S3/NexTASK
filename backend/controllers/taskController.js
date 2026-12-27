@@ -12,7 +12,7 @@ exports.createTaskValidation = [
   body('priority').optional().isIn(['low', 'medium', 'high', 'critical']),
   body('status').optional().isIn(['todo', 'in-progress', 'review', 'completed']),
   body('assignedTo').optional().isMongoId().withMessage('Invalid user ID'),
-  body('dueDate').optional().isISO8601().withMessage('Invalid date format'),
+  body('dueDate').optional({ nullable: true }).isISO8601().withMessage('Invalid date format'),
 ];
 
 exports.updateTaskValidation = [
