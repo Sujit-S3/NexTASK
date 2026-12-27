@@ -25,6 +25,23 @@ describe('task CRUD', () => {
     expect(res.body.data.status).toBe('todo');
   });
 
+  it('accepts an explicit null due date from the browser task form', async () => {
+    const { token } = await registerAdmin();
+    const res = await authed(token)(request(app).post('/api/tasks')).send({
+      title: 'Optional due date', dueDate: null,
+    });
+    expect(res.status).toBe(201);
+    expect(res.body.data.dueDate).toBeNull();
+  });
+
+  it('rejects an invalid non-null due date', async () => {
+    const { token } = await registerAdmin();
+    const res = await authed(token)(request(app).post('/api/tasks')).send({
+      title: 'Bad due date', dueDate: 'not-a-date',
+    });
+    expect(res.status).toBe(400);
+  });
+
   it('rejects task creation with a title shorter than 3 characters', async () => {
     const { token } = await registerAdmin();
     const res = await authed(token)(request(app).post('/api/tasks')).send({ title: 'ab' });
