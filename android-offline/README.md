@@ -1,0 +1,6 @@
+# NexTASK Personal (Android offline companion)
+Real native Android application for the personal task-management subset of NexTASK. It implements the existing Task model's title and description constraints, four priorities, four statuses, optional due date, status filtering, progress counts and local SQLite CRUD. Explicitly device-only; no user registration, team assignment, comments, socket/AI, cloud sync, or fake remote functionality. The hosted web backend is currently unavailable; this app does not replace it. No network permissions, and backup disabled. Uninstall removes local tasks. Do not install on a device with someone else's data.
+## Test build
+GitHub Actions builds a debug-signed APK against Android API 36 and runs six pure-Java validation checks. The APK is not Play release-signed. Android emulator UI/persistence acceptance remains required if the runner cannot launch an emulator. To release, use an owner-held key and Play Console app bundle workflow after policy and tester review; never commit credentials.
+## Acceptance
+Install APK; create a task with empty due date; change status and priority; filter; close/reopen and confirm task persistence; edit date and confirm; delete after confirmation. No backend account is required. Verify no internet permission.
