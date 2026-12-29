@@ -42,3 +42,28 @@ jobs:
           name: NexTASK-Personal-Test-APK
           path: android-offline/out/NexTASK_Personal_Test.apk
           retention-days: 14
+      - name: Native UI smoke when runner has KVM and installed image
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ ! -w /dev/kvm ] || [ ! -x "$SDK/emulator/emulator" ] || [ ! -x "$SDK/cmdline-tools/latest/bin/avdmanager" ]; then
+            echo "Device acceptance pending: no usable KVM/emulator tools"
+            exit 0
+          fi
+          IMG="system-images;android-36;google_apis;x86_64"
+          if [ ! -d "$SDK/system-images/android-36/google_apis/x86_64" ]; then
+            echo "Device acceptance pending: no preinstalled API36 image"
+            exit 0
+          fi
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n nextask_smoke -k "$IMG" --force
+          export PATH="$SDK/platform-tools:$PATH"
+          "$SDK/emulator/emulator" -avd nextask_smoke -no-window -no-audio -no-snapshot -gpu swiftshader_indirect > /tmp/nextask-emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb install android-offline/out/NexTASK_Personal_Test.apk
+          python3 android-offline/test/ui_smoke.py
