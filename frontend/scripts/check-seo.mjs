@@ -13,6 +13,9 @@ assert.equal(verificationTags.length, 1, 'exactly one site verification meta in 
 assert.ok(verificationTags[0].includes('content="' + token + '"'), 'exact Search Console token');
 assert.ok(head.includes('rel="canonical" href="' + site + '"'), 'canonical homepage');
 assert.ok(read('dist/robots.txt').includes('Sitemap: ' + site + 'sitemap.xml'), 'crawlable sitemap');
+assert.match(head, /<title>NexTASK \| Task Management Project by Surya Sujit<\/title>/);
+assert.match(head, /name="author" content="Sanapala Surya Sujit"/);
+assert.ok(read('src/pages/Landing.jsx').includes('href="https://surya-sujit-portfolio.vercel.app/"'), 'visible portfolio link');
 const sitemap = read('dist/sitemap.xml');
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), [site], 'only public homepage indexed');
 
