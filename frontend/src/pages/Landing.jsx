@@ -80,7 +80,7 @@ export default function Landing() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full h-screen overflow-hidden flex items-center justify-center selection:bg-indigo-500/30"
+      className="relative w-full min-h-screen overflow-hidden flex items-center justify-center py-6 selection:bg-indigo-500/30"
       style={{
         background: '#0B0F19',
         perspective: '2000px',
@@ -134,7 +134,9 @@ export default function Landing() {
               <Logo size={60} variant="icon" />
             </div>
             <h1 className="mt-5 text-2xl font-semibold text-slate-100">NexTASK</h1>
-            <p className="mt-1 text-center text-sm text-slate-400">Real-time task management for teams</p>
+            <p className="mt-1 text-center text-sm text-slate-400">Task management and team collaboration project</p>
+            <p className="mt-3 text-center text-sm text-slate-300">Portfolio project by <a className="underline text-indigo-200 hover:text-white" href="https://surya-sujit-portfolio.vercel.app/">Sanapala Surya Sujit</a></p>
+            <a className="mt-1 text-sm text-indigo-200 underline hover:text-white" href="https://github.com/Sujit-S3/NexTASK">NexTASK source and case study</a>
           </motion.div>
 
           {/* Feature List */}
