@@ -46,7 +46,7 @@ graph TD
 Search indexing is limited to the public landing page. The Vercel frontend serves a static [`robots.txt`](https://nextask-frontend-kappa.vercel.app/robots.txt) and [`sitemap.xml`](https://nextask-frontend-kappa.vercel.app/sitemap.xml) after deploying the corresponding files. Other application routes return an `X-Robots-Tag: noindex` header while remaining protected by existing authentication where applicable. Verify these live endpoints and submit the sitemap in Google Search Console after deployment.
 
 ## 8. Screenshots
-*(Add screenshots of the Dashboard, Analytics View, Task Management, and AI Assistant here)*
+See the frontend walkthrough and verified local task workflow at the end of this README for screenshots of the landing page, sign-in, registration, task creation, board, and completed task views.
 
 ## 9. Installation
 ```bash
